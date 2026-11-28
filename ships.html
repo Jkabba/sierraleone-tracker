@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sierra Leone Sky &amp; Sea – Live ships</title>
+<meta name="description" content="Live map of vessels in Sierra Leone's waters, including Freetown port.">
+<meta property="og:title" content="Sierra Leone Sky &amp; Sea – live ships">
+<meta property="og:description" content="Tap to see the vessels being tracked in Sierra Leone's waters right now.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="flag"><i></i><i></i><i></i></span>Sierra Leone Sky &amp; Sea</div>
+  <nav>
+    <a href="index.html">✈ Planes</a>
+    <a href="ships.html" class="active">🚢 Ships</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+<div class="page">
+  <p class="note">Tap any vessel to see its name, type, flag, size, speed, course and declared destination.
+    Map data is provided free by VesselFinder.</p>
+
+  <div class="widget">
+    <script>
+      // VesselFinder free embedded map – settings
+      var width = "100%";
+      var height = String(Math.max(420, Math.round(window.innerHeight * 0.7)));
+      var latitude = "8.10";
+      var longitude = "-13.40";
+      var zoom = "7";
+      var names = true;
+      var show_track = true;
+    </script>
+    <script src="https://www.vesselfinder.com/aismap.js"></script>
+    <noscript><p class="empty">Please enable JavaScript to see the live ship map.</p></noscript>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>See more on each ship</h2>
+      <p>The map shows what ships broadcast about themselves. For a ship's owner, operator and previous ports,
+        use its name or IMO number on these sites:</p>
+      <div class="btns">
+        <a class="btn" href="https://www.vesselfinder.com/" target="_blank" rel="noopener">VesselFinder full map ↗</a>
+        <a class="btn alt" href="https://www.marinetraffic.com/en/ais/home/centerx:-13.4/centery:8.1/zoom:8" target="_blank" rel="noopener">MarineTraffic ↗</a>
+        <a class="btn alt" href="https://www.equasis.org/" target="_blank" rel="noopener">Equasis – owner and operator ↗</a>
+      </div>
+      <p class="note">Equasis is a free, official ship-safety database. It needs a free account and lists each ship's
+        registered owner, operator and inspection record.</p>
+    </div>
+    <div class="card">
+      <h2>What ship data can and cannot show</h2>
+      <ul>
+        <li><b>Destination</b> is typed in by the crew, so it may be out of date or abbreviated.</li>
+        <li><b>Coverage</b> is best near Freetown and the coast. Ships far offshore may not appear on the free map.</li>
+        <li><b>Ships can switch off</b> their tracking signal. Vessels fishing illegally often do this, so they will not appear.</li>
+        <li><b>Cargo value and voyage costs</b> are not broadcast by any vessel.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

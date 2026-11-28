@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sierra Leone Sky &amp; Sea – Live planes</title>
+<meta name="description" content="Live map of aircraft in and around Sierra Leone's airspace, with routes, airlines and aircraft details.">
+<meta property="og:title" content="Sierra Leone Sky &amp; Sea – live planes and ships">
+<meta property="og:description" content="Tap to see every aircraft and vessel being tracked around Sierra Leone right now.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="planes">
+<header>
+  <div class="brand"><span class="flag"><i></i><i></i><i></i></span>Sierra Leone Sky &amp; Sea</div>
+  <nav>
+    <a href="index.html" class="active">✈ Planes</a>
+    <a href="ships.html">🚢 Ships</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="status">
+    <span><span id="dot" class="dot"></span><span id="state">Connecting…</span></span>
+    <span><b id="nIn">0</b> in Sierra Leone area</span>
+    <span><b id="nAll">0</b> tracked nearby</span>
+    <span id="updated"></span>
+  </div>
+</header>
+<main class="split">
+  <div id="map"></div>
+  <aside>
+    <div class="controls">
+      <input type="search" id="q" placeholder="Search flight, airline, registration…">
+      <label><input type="checkbox" id="onlyIn"> Sierra Leone area only</label>
+    </div>
+    <div class="section-title">Now</div>
+    <ul class="list" id="list"></ul>
+    <div class="section-title">Entered Sierra Leone area – last 24 hours (this device)</div>
+    <ul class="list" id="log"></ul>
+  </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="geo.js"></script>
+<script src="planes.js"></script>
+</body>
+</html>
