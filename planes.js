@@ -205,8 +205,8 @@
       </li>`;
     }).join('') : `<li class="empty">No aircraft ${onlyIn ? 'inside the Sierra Leone area' : 'being tracked nearby'} at the moment. Coverage in this region is limited – see About.</li>`;
 
-    // log
-    $('log').innerHTML = log.length ? log.map((e) => {
+    // log (only if the page has one)
+    if ($('log')) $('log').innerHTML = log.length ? log.map((e) => {
       const d = details.get(`${e.hex}|${e.cs || ''}`) || {}, r = d.route || {};
       const t = new Date(e.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
       return `<li data-hex="${esc(e.hex)}"><div class="row1"><span>${esc(e.cs || e.hex.toUpperCase())}</span><span class="badge">${t}</span></div>
@@ -253,7 +253,7 @@
   $('q').addEventListener('input', render);
   $('onlyIn').checked = store.get('sl_onlyIn') === true;
   $('onlyIn').addEventListener('change', () => { store.set('sl_onlyIn', $('onlyIn').checked); render(); });
-  for (const id of ['list', 'log']) $(id).addEventListener('click', (e) => {
+  for (const id of ['list', 'log']) if ($(id)) $(id).addEventListener('click', (e) => {
     const li = e.target.closest('li[data-hex]');
     if (li) { openPlane(li.dataset.hex); if (innerWidth <= 800) $('map').scrollIntoView({ behavior: 'smooth' }); }
   });

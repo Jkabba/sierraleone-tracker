@@ -57,6 +57,30 @@ while it was open on that phone.
 **Ships** – name, type, flag, size, speed, course and declared destination (tap a ship on the map).
 For owner and operator, people can use the Equasis link on the ships page.
 
+## 3-day history (planes and ships that came and left)
+
+The **🕒 3 days** page lists every plane and ship recorded inside the Sierra Leone area over the
+last three days: when each came in and left, where planes flew from and to, who operates them,
+and whether a ship called at Freetown port. It can be filtered by day and type, and downloaded
+as a spreadsheet (CSV).
+
+A free recorder (GitHub Actions, in `.github/workflows/collect.yml`) checks every 5–15 minutes
+and saves the log to the repository's `data` branch. Nobody needs to keep the page open.
+
+- **Planes are recorded automatically**: no set-up needed.
+- **Ships need a free key** (one-off, about 3 minutes):
+  1. Go to **aisstream.io**, choose **Sign in** and sign in with GitHub.
+  2. Open **API Keys** and press **Create API key**. Copy the key.
+  3. On GitHub, open the repository → **Settings** → **Secrets and variables** → **Actions** →
+     **New repository secret**.
+  4. Name: `AISSTREAM_API_KEY`. Secret: paste the key. Press **Add secret**.
+  Ships will start appearing in the history from the next check.
+- To check the recorder is running, open the repository's **Actions** tab. Each run of
+  "Record plane and ship history" should have a green tick. You can also press **Run workflow**
+  to start one by hand.
+- GitHub pauses scheduled jobs in a repository that has had no activity for 60 days. If that
+  happens, the Actions tab shows a button to switch it back on.
+
 ## Known limits
 
 - **Coverage:** there are few volunteer receivers in West Africa, so some planes – especially
@@ -77,3 +101,4 @@ For owner and operator, people can use the Equasis link on the ships page.
   switch the background map to a provider with a free key, such as MapTiler, to respect
   OpenStreetMap's usage policy. It is a one-line change in `planes.js`.
 - **Automatic summaries or alerts** for WhatsApp would need a small server (roughly $5 a month).
+- **History gaps:** the recorder checks every 5–15 minutes, so a plane that crosses only a corner of the area can be missed, and times are approximate.

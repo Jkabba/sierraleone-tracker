@@ -1,0 +1,46 @@
+name: Record plane and ship history
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes (GitHub sometimes runs it later)
+  workflow_dispatch: {}      # allows a manual run from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the current history (data branch)
+        run: |
+          mkdir -p data
+          git fetch --depth 1 origin data && git show origin/data:history.json > data/history.json || echo "No history yet – starting fresh"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install websockets==13.1
+
+      - name: Record what is in the Sierra Leone area now
+        env:
+          AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
+        run: python collector/collect.py data/history.json
+
+      - name: Save history (one commit, replaced each time, to keep the repository small)
+        run: |
+          cd data
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history.json
+          git commit -q -m "History snapshot"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data:data

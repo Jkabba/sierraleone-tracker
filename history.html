@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sierra Leone Sky &amp; Sea – Last 3 days</title>
+<meta name="description" content="Every plane and ship that came into and left the Sierra Leone area over the last three days.">
+<meta property="og:title" content="Sierra Leone Sky &amp; Sea – the last 3 days">
+<meta property="og:description" content="Every plane and ship that came into and left the Sierra Leone area over the last three days.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="flag"><i></i><i></i><i></i></span>Sierra Leone Sky &amp; Sea</div>
+  <nav>
+    <a href="index.html">✈ Planes</a>
+    <a href="ships.html">🚢 Ships</a>
+    <a href="history.html" class="active">🕒 3 days</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="status"><span><span id="dot" class="dot"></span><span id="state">Loading history…</span></span></div>
+</header>
+<div class="page">
+  <div class="stats" id="stats"></div>
+
+  <div class="card controls-card">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-kind="planes" role="tab">✈ Planes</button>
+      <button class="tab" data-kind="ships" role="tab">🚢 Ships</button>
+    </div>
+    <div class="filters">
+      <select id="day" aria-label="Day"></select>
+      <select id="cat" aria-label="Type"></select>
+      <input type="search" id="q" placeholder="Search name, airline, place…">
+      <button class="btn alt" id="csv" type="button">Download (CSV)</button>
+    </div>
+  </div>
+
+  <ul class="list card flush" id="list"></ul>
+  <p class="note">Times are when our recorder first and last saw each plane or ship inside the Sierra Leone area
+    (land plus sea out to about 200 nautical miles). The recorder checks every 5–15 minutes, so times are approximate,
+    and very short visits can be missed. Only planes and ships broadcasting their position are recorded.</p>
+</div>
+<script src="history.js"></script>
+</body>
+</html>
