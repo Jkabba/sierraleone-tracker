@@ -29,6 +29,8 @@ HEADERS = {"User-Agent": "sl-sky-sea-collector/1.0", "Accept": "application/json
 PLANE_SOURCES = [
     "https://api.adsb.lol/v2/point/8.3/-13.0/250",
     "https://api.airplanes.live/v2/point/8.3/-13.0/250",
+    "https://opendata.adsb.fi/api/v2/lat/8.3/lon/-13.0/dist/250",
+    "https://opensky-network.org/api/states/all?lamin=4.9&lomin=-16.3&lamax=10.2&lomax=-10.1",
 ]
 AIS_BOX = [[4.9, -16.3], [10.2, -10.1]]
 
@@ -102,18 +104,32 @@ def get_json(url, timeout=20):
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return None
-        raise
+        body = e.read()[:200].decode("utf-8", "replace").replace("\n", " ")
+        raise RuntimeError(f"HTTP {e.code} from {urllib.parse.urlparse(url).hostname}: {body}") from None
+
+
+def opensky_to_adsb(data):
+    """Convert OpenSky's state vectors to the same shape as the other sources."""
+    out = []
+    for s in (data or {}).get("states") or []:
+        alt_m = s[7] if s[7] is not None else s[13]
+        out.append({"hex": s[0], "flight": s[1], "lon": s[5], "lat": s[6],
+                    "alt_baro": "ground" if s[8] else (alt_m and round(alt_m * 3.281)),
+                    "gs": s[9] and s[9] * 1.944, "track": s[10], "squawk": s[14]})
+    return out
 
 
 def fetch_planes():
-    err = None
+    errors = []
     for url in PLANE_SOURCES:
         try:
             data = get_json(url)
-            return (data or {}).get("ac") or (data or {}).get("aircraft") or []
+            if "opensky" in url:
+                return opensky_to_adsb(data), "opensky-network.org"
+            return (data or {}).get("ac") or (data or {}).get("aircraft") or [], urllib.parse.urlparse(url).hostname
         except Exception as e:  # noqa: BLE001 – try the next source
-            err = e
-    raise RuntimeError(f"all plane sources failed: {err}")
+            errors.append(str(e))
+    raise RuntimeError("all plane sources failed: " + " | ".join(errors))
 
 
 def adsbdb(path):
@@ -301,8 +317,10 @@ def main():
     status = {"updated": now, "planes_ok": False, "ships_enabled": False, "ships_ok": False}
 
     try:
-        update_planes(hist, fetch_planes(), land, sea, now)
-        status["planes_ok"] = True
+        raw, source = fetch_planes()
+        update_planes(hist, raw, land, sea, now)
+        status["planes_ok"], status["planes_source"] = True, source
+        print(f"Planes: {len(raw)} received from {source}")
     except Exception as e:  # noqa: BLE001
         print("Planes:", e, file=sys.stderr)
 
